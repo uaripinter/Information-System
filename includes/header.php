@@ -6,10 +6,10 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // Proteksi halaman: Jika belum login, tendang ke halaman login
 if (!isset($_SESSION['user_id']) && basename($_SERVER['PHP_SELF']) != 'login.php') {
-    header("Location: /kontrakan-app/auth/login.php");
+    header("Location: /auth/login.php");
     exit;
 }
-$base_url = "/kontrakan-app";
+$base_url = "";
 ?>
 <!DOCTYPE html>
 <html lang="id">
