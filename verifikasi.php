@@ -1,14 +1,28 @@
 <?php
-$page_title = "Verifikasi";
-require_once 'includes/header.php';
+// 1. PANGGIL DATABASE DAN SESSION DULU (SEBELUM HTML)
 require_once 'config/database.php';
-
-// Proteksi: Jika bukan bendahara, tendang ke dashboard
-if ($_SESSION['role'] != 'bendahara') {
-    header("Location: index.php"); exit;
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
-// Proses ubah status
+// 2. CEK LOGIN DAN ROLE (Sebelum HTML dicetak)
+// Jika belum login, tendang ke halaman login
+if (!isset($_SESSION['role'])) {
+    header("Location: auth/login.php"); 
+    exit;
+}
+
+// Jika yang login bukan bendahara (misal: penghuni), tendang ke dashboard
+if ($_SESSION['role'] != 'bendahara') {
+    header("Location: index.php"); 
+    exit;
+}
+
+// 3. BARU PANGGIL HEADER HTML SETELAH AMAN
+$page_title = "Verifikasi";
+require_once 'includes/header.php';
+
+// 4. PROSES UBAH STATUS
 if (isset($_POST['update_status'])) {
     $id_tagihan = $_POST['id_tagihan'];
     $status_baru = $_POST['status_tagihan'];

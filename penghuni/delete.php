@@ -1,19 +1,19 @@
 <?php
-// penghuni/delete.php
-session_start();
 require_once '../config/database.php';
+session_start();
 
-if (!isset($_SESSION['user_id'])) { header("Location: ../auth/login.php"); exit; }
+if ($_SESSION['role'] != 'bendahara') { header("Location: ../index.php"); exit; }
 
 $id = $_GET['id'];
 
-// Cek apakah penghuni punya tagihan (Business Rule BR-04)
-$cek = mysqli_query($koneksi, "SELECT * FROM tagihan WHERE id_penghuni = '$id'");
-if (mysqli_num_rows($cek) > 0) {
-    echo "<script>alert('Gagal dihapus! Penghuni masih memiliki tagihan aktif.'); window.location='index.php';</script>";
+// CEK FOREIGN KEY: Apakah penghuni punya tagihan?
+$cek_tagihan = mysqli_query($koneksi, "SELECT * FROM tagihan WHERE id_penghuni = '$id'");
+if (mysqli_num_rows($cek_tagihan) > 0) {
+    // Jika ada tagihan, tolak hapus
+    echo "<script>alert('GAGAL: Penghuni ini sudah memiliki riwayat tagihan dan tidak boleh dihapus. Silakan ubah status menjadi Tidak Aktif.'); window.location='index.php';</script>";
 } else {
+    // Jika tidak ada tagihan, hapus
     mysqli_query($koneksi, "DELETE FROM penghuni WHERE id_penghuni = '$id'");
-    header("Location: index.php");
-    exit;
+    echo "<script>alert('Data penghuni berhasil dihapus.'); window.location='index.php';</script>";
 }
 ?>
