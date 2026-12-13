@@ -25,7 +25,7 @@ if (isset($_POST['simpan'])) {
 
     // Validasi
     if (empty($nama_barang) || $harga <= 0 || empty($tanggal) || empty($pembayar)) {
-        $pesan = "<div style='color:red; margin-bottom:10px; background:#FEE2E2; padding:10px; border-radius:5px;'>Data tidak lengkap! Harga harus lebih dari 0.</div>";
+        $pesan = "<div style='color:red; margin-bottom:10px; background:#FEE2E2; padding:10px; border-radius:5px;'>Data tidak lengkap atau tidak sesuai!.</div>";
     } else {
         // 1. Simpan ke tabel pengeluaran
         $query = "INSERT INTO pengeluaran (nama_barang, harga, tanggal, id_penghuni_pembayar) 
