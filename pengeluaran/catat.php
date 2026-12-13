@@ -112,6 +112,7 @@ $q_p = mysqli_query($koneksi, "SELECT id_penghuni, nama FROM penghuni WHERE stat
             <th>Nama Barang</th>
             <th>Harga</th>
             <th>Tanggal</th>
+            <th>Aksi</th>
         </tr>
         <?php 
         $no = 1; 
@@ -125,7 +126,7 @@ $q_p = mysqli_query($koneksi, "SELECT id_penghuni, nama FROM penghuni WHERE stat
         
         // Cek jika data kosong
         if (mysqli_num_rows($q_list) == 0) {
-            echo "<tr><td colspan='4' style='text-align:center;'>Tidak ada data pengeluaran pada periode ini.</td></tr>";
+            echo "<tr><td colspan='5' style='text-align:center;'>Tidak ada data pengeluaran pada periode ini.</td></tr>";
         }
 
         while($r = mysqli_fetch_assoc($q_list)): 
@@ -135,6 +136,10 @@ $q_p = mysqli_query($koneksi, "SELECT id_penghuni, nama FROM penghuni WHERE stat
             <td><?= $r['nama_barang'] ?></td>
             <td>Rp <?= number_format($r['harga'],0,',','.') ?></td>
             <td><?= $r['tanggal'] ?></td>
+            <td>
+                <a href="edit.php?id=<?= $r['id_pengeluaran'] ?>" class="btn btn-warning" style="padding: 6px 12px; font-size: 13px; text-decoration: none; color: white; background: #ffc107; border-radius: 5px;">Edit</a>
+                <a href="delete.php?id=<?= $r['id_pengeluaran'] ?>" class="btn btn-danger" style="padding: 6px 12px; font-size: 13px; text-decoration: none; color: white; background: #dc3545; border-radius: 5px;" onclick="return confirm('Apakah Anda yakin ingin menghapus pengeluaran ini?')">Hapus</a>
+            </td>
         </tr>
         <?php endwhile; ?>
     </table>
