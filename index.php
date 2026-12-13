@@ -22,7 +22,7 @@ $jumlah_penghuni = mysqli_fetch_assoc($q_penghuni)['jml'] ?? 0;
 
 <div class="cards">
     <div class="card">
-        <h3>Total Pengeluaran Bulan Ini</h3>
+        <h3>Total Pengeluaran</h3>
         <div class="value">Rp <?= number_format($total, 0, ',', '.') ?></div>
     </div>
     <div class="card">
